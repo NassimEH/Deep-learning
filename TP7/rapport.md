@@ -19,11 +19,9 @@ CIFAR-10, CUB-200 et les checkpoints de l'enseignant sont accessibles. Les poids
 
 ## Exercice 1
 
-![Test NT-Xent](figures/ex1_ntxent.png)
-
-![Journal de ex1.sh](figures/ex1_log.png)
-
 ### 1) Test de la perte NT-Xent
+
+![Test NT-Xent](figures/ex1_ntxent.png)
 
 | Cas | Valeur |
 | --- | --- |
@@ -35,6 +33,10 @@ CIFAR-10, CUB-200 et les checkpoints de l'enseignant sont accessibles. Les poids
 Quand les deux vues sont identiques, le positif est bien reconnu et la perte reste basse (1,57). Quand les vues sont indépendantes, le positif ne se démarque pas des négatifs et la perte reste haute (6,36). Si tous les embeddings sont identiques, le Softmax donne la même proba à tout le monde, donc la perte vaut $\log (511)\approx 6,236$.
 
 ### 2) Perte à la première itération
+
+![Journal de ex1.sh](figures/ex1_log.png)
+
+![Fichiers produits par ex1.sh](figures/ex1_ls.png)
 
 Dans le journal de `ex1.sh`, la perte initiale vaut 6,900 pour N = 512. C'est proche de $\log (1023)=6,930$. Au début, l'encodeur ne sépare pas encore le positif des négatifs. L'écart vient du fait que les projections ne sont pas parfaitement indépendantes dès l'initialisation.
 
@@ -69,13 +71,11 @@ Après normalisation L2, une image a une similarité de 1 avec elle-même. Si on
 
 ## Exercice 2
 
+### 1) Tableau, 100 % des étiquettes, espace h
+
 ![Évaluations k-NN et sonde](figures/ex2_eval.png)
 
-![Sonde h/z de mon encodeur e30](figures/ex2_e30_figure.png)
-
 ![Tableaux summarize.py](figures/ex2_summarize.png)
-
-### 1) Tableau, 100 % des étiquettes, espace h
 
 | Encodeur | k-NN | Sonde | Tête supervisée |
 | --- | --- | --- | --- |
@@ -92,6 +92,8 @@ Après normalisation L2, une image a une similarité de 1 avec elle-même. Si on
 Pour le supervisé, la précision de sa propre tête, dans `results_sup.csv`, vaut 0.926.
 
 ### 2) Courbe des checkpoints enseignant
+
+![Courbe teacher SimCLR et run e30](figures/ex2_teacher_curve.png)
 
 Les checkpoints 10, 25, 50, 100, 200 et 500 viennent du même entraînement de 500 époques. Le learning rate fait un warmup puis une décroissance cosinus.
 
@@ -113,6 +115,8 @@ Mon scheduler est déjà fini à 30 époques. Le e25 est encore au début d'un r
 SimCLR a besoin d'un entraînement long. Le e500 est clairement meilleur que mon e30.
 
 ### 3) Sonde linéaire sur h et sur z
+
+![Sonde h/z de mon encodeur e30](figures/ex2_e30_grep.png)
 
 Pour mon encodeur e30, 100 % des étiquettes :
 
@@ -149,11 +153,9 @@ L'encodeur aléatoire fait 0.3901 en k-NN et 0.4264 en sonde, donc bien au-dessu
 
 ## Exercice 3
 
-![Ablations température et augmentations](figures/ex3_ablations.png)
-
-![Batch et accumulation](figures/ex3bis_batch.png)
-
 ### 1) Tableau des six runs, 10 époques, N = 256
+
+![Ablations température et augmentations](figures/ex3_ablations.png)
 
 | tag | k-NN | align | uniform | loss_final | epoch_s |
 | --- | --- | --- | --- | --- | --- |
@@ -186,6 +188,8 @@ Pour vérifier, il faudrait relancer les 6 configs sur 500 époques, même grain
 
 ### 5) Batch et accumulation
 
+![Batch et accumulation](figures/ex3bis_batch.png)
+
 | tag | batch | accum | k-NN | peak_gb |
 | --- | --- | --- | --- | --- |
 | abl-b64 | 64 | 1 | 0.6974 | 0.82 |
@@ -206,9 +210,9 @@ Comme en séance 6, le GPU n'est pas le seul facteur. Le chargement et les augme
 
 ## Exercice 4
 
-![Tests des pertes triplet et ArcFace](figures/ex4_tests.png)
-
 ### 1) Test des pertes
+
+![Tests des pertes triplet et ArcFace](figures/ex4_loss_test.png)
 
 | Test | Valeur | Détail |
 | --- | --- | --- |
@@ -219,6 +223,8 @@ Comme en séance 6, le GPU n'est pas le seul facteur. Le chargement et les augme
 Avec des embeddings aléatoires, la triplet loss est positive et toutes les ancres comptent. Quand les classes sont parfaitement séparées, la distance au positif le plus loin est proche de 0, et celle du négatif le plus proche est proche de $\sqrt{2}$. Ça dépasse la marge 0,2, donc la perte vaut 0.
 
 ### 2) Tableau Recall@k sur le test, classes jamais vues
+
+![Résultats CUB](figures/ex4_csv.png)
 
 | méthode | R@1 | R@2 | R@4 | R@8 | R1_val | R1_train | best_epoch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
